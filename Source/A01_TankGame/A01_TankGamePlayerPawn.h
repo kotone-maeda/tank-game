@@ -42,6 +42,60 @@ public:
 	UItemObject* GetItemAtIndex(int32 Index);
 	void DeleteItemAtIndex(int32 Index);
 
+	UPROPERTY(EditAnywhere)
+	UInputAction* MoveAction;
+
+	UPROPERTY(EditAnywhere)
+	UInputAction* InventoryAction;
+	
+	bool bIsInventoryOpen;
+	FVector MovementAxis;
+
+	UPROPERTY(EditAnywhere)
+	float TankSpeed;
+
+	UFUNCTION()
+		void Move(const FInputActionValue& Value);
+	UFUNCTION()
+		void MoveEnd();
+	UFUNCTION()
+		void ToggleInventory();
+
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* TankBody;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* TankTurret;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* TankBarrel;
+	
+	
+	UPROPERTY(EditAnywhere, Category = "Tank Meshes")
+	UStaticMeshComponent* WheelLeftOne;
+
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelLeftTwo;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelLeftThree;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelLeftFour;
+	
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelRightOne;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelRightTwo;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelRightThree;
+	
+	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
+	UStaticMeshComponent* WheelRightFour;
+		
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;

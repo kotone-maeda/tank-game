@@ -6,6 +6,35 @@
 // Sets default values
 AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 {
+	//Create a Root Component to attach everything to
+	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
+	
+	// Setup Tank Mesh Components
+	TankBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Body"));
+	TankBody->SetupAttachment(RootComponent);
+	TankTurret = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Turret"));
+	TankTurret->SetupAttachment(TankBody);
+	TankBarrel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Barrel"));
+	TankBarrel->SetupAttachment(TankTurret);
+	// Setup each of the wheels. These are attached to the tank body
+	WheelLeftOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left One"));
+	WheelLeftTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Two"));
+	WheelLeftThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Three"));
+	WheelLeftFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Four"));
+	WheelRightOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right One"));
+	WheelRightTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Two"));
+	WheelRightThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Three"));
+	WheelRightFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Four"));
+
+	WheelLeftOne->SetupAttachment(TankBody);
+	WheelLeftTwo->SetupAttachment(TankBody);
+	WheelLeftThree->SetupAttachment(TankBody);
+	WheelLeftFour->SetupAttachment(TankBody);
+	WheelRightOne->SetupAttachment(TankBody);
+	WheelRightTwo->SetupAttachment(TankBody);
+	WheelRightThree->SetupAttachment(TankBody);
+	WheelRightFour->SetupAttachment(TankBody);
+	
  	// Set this pawn to call Tick() every frame.  You can turn this off to improve performance if you don't need it.
 	PrimaryActorTick.bCanEverTick = true;
 	
@@ -19,6 +48,8 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	FollowCamera = CreateDefaultSubobject<UCameraComponent>(TEXT("FollowCamera"));
 	FollowCamera->SetupAttachment(CameraBoom, USpringArmComponent::SocketName); // Attach the camera to the end of the boom and let the boom adjust to match the controller orientation
 	FollowCamera->bUsePawnControlRotation = false; // Camera does not rotate relative to arm
+
+	bIsInventoryOpen = false;
 
 }
 
@@ -60,7 +91,43 @@ void AA01_TankGamePlayerPawn::CreateDefaultItems()
 	TempItem -> SetName("Freeze");
 	TempItem -> SetDescription("Makes you freeze time for 10 seconds");
 	InventoryItems.Add(TempItem);
-	InventoryWidget -> RefreshInventory(InventoryItems);
+	// InventoryWidget -> RefreshInventory(InventoryItems);
+}
+
+void AA01_TankGamePlayerPawn::Move(const FInputActionValue& Value)
+{
+	FVector2D InputAxis = Value.Get<FVector2D>();
+    MovementAxis = FVector(InputAxis.X, InputAxis.Y, 0);
+}
+
+void AA01_TankGamePlayerPawn::MoveEnd()
+{
+    MovementAxis = FVector::Zero();
+}
+
+void AA01_TankGamePlayerPawn::ToggleInventory()
+{
+	APlayerController* PlayerController = Cast<APlayerController>(Controller);
+
+	if (!PlayerController)
+		return;
+
+	if(bIsInventoryOpen)
+	{
+		PlayerController->SetInputMode
+	   (FInputModeGameOnly());
+		InventoryWidget->RemoveFromParent();
+		PlayerController->bShowMouseCursor = false;
+	}
+	else {
+		InventoryWidget->AddToViewport();
+		InventoryWidget->RefreshInventory
+	   (InventoryItems);
+		PlayerController->SetInputMode
+	   (FInputModeGameAndUI());
+		PlayerController->bShowMouseCursor = true;
+	}
+	bIsInventoryOpen = !bIsInventoryOpen;
 }
 
 // Called when the game starts or when spawned
@@ -79,7 +146,7 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 		if (InventoryWidgetClass)
 		{
 			InventoryWidget = CreateWidget<UInventoryWidget>(PlayerController, InventoryWidgetClass);
-			InventoryWidget->AddToViewport();
+			// InventoryWidget->AddToViewport();
 			InventoryWidget->Owner = this; 
 		}
 		CreateDefaultItems();
@@ -90,11 +157,28 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
+
+	if (MovementAxis.Size() > 0) {
+		FVector MovementAmount = MovementAxis;
+		MovementAmount.Normalize();
+		MovementAmount *= TankSpeed * DeltaTime;
+		SetActorLocation(MovementAmount + GetActorLocation());
+	}
 }
 
 // Called to bind functionality to input
 void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerInputComponent)
 {
 	Super::SetupPlayerInputComponent(PlayerInputComponent);
+
+	if (UEnhancedInputComponent* EnhancedInputComponent = Cast<UEnhancedInputComponent>(PlayerInputComponent))
+	{
+		// Moving
+		EnhancedInputComponent -> BindAction(MoveAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Move);
+		EnhancedInputComponent -> BindAction(MoveAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+
+		// Open/ Close Inventory
+		EnhancedInputComponent -> BindAction(InventoryAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::ToggleInventory);
+	}
 }
 
