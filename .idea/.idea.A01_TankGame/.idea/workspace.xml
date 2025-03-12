@@ -12,10 +12,11 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="8d86e80b-58e5-44c1-a73f-49cab6228032" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_A01TankGamePlayerPawn.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_A01TankGamePlayerPawn.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/InventoryActorComponent.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -142,7 +143,8 @@
       <workItem from="1741702770422" duration="1058000" />
       <workItem from="1741703883672" duration="4000" />
       <workItem from="1741739510306" duration="22000" />
-      <workItem from="1741739587126" duration="580000" />
+      <workItem from="1741739587126" duration="4847000" />
+      <workItem from="1741770477989" duration="1380000" />
     </task>
     <servers />
   </component>

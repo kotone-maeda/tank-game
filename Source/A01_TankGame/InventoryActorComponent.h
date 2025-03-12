@@ -4,9 +4,12 @@
 
 #include "CoreMinimal.h"
 #include "Components/ActorComponent.h"
-#include "InventoryActorComponent.generated.h"
-#include "ItemObject.h"
 #include "A01_TankGamePlayerPawn.h"
+#include "ItemObject.h"
+
+#include "InventoryActorComponent.generated.h"
+// #include "ItemObject.h"
+// #include "A01_TankGamePlayerPawn.h"
 
 
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )

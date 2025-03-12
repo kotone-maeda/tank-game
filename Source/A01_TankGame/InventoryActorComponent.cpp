@@ -80,8 +80,8 @@ void UInventoryActorComponent::CreateDefaultItems()
 void UInventoryActorComponent::BeginPlay()
 {
 	Super::BeginPlay();
+	CreateDefaultItems();
 
 	// ...
-	CreateDefaultItems();
 }
 

@@ -95,13 +95,15 @@ public:
 	
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 	UStaticMeshComponent* WheelRightFour;
+
+	bool AddItem(UItemObject* NewItem);
 		
 protected:
 	// Called when the game starts or when spawned
 	virtual void BeginPlay() override;
 	void CreateDefaultItems();
-	UPROPERTY()
-		TArray<UItemObject*> InventoryItems;
+	// UPROPERTY()
+	// 	TArray<UItemObject*> InventoryItems;
 
 public:	
 	// Called every frame
@@ -114,5 +116,8 @@ public:
 	FORCEINLINE USpringArmComponent* GetCameraBoom() const { return CameraBoom; }
 	/** Returns FollowCamera subobject **/
 	FORCEINLINE UCameraComponent* GetFollowCamera() const { return FollowCamera; }
+
+	UPROPERTY(EditAnywhere, BlueprintReadOnly, Category = "Inventory")
+	class UInventoryActorComponent* InventoryComponent;
 
 };

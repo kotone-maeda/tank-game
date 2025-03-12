@@ -2,6 +2,7 @@
 
 
 #include "A01_TankGamePlayerPawn.h"
+#include "InventoryActorComponent.h"
 
 // Sets default values
 AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
@@ -51,47 +52,18 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 
 	bIsInventoryOpen = false;
 
+	InventoryComponent = CreateDefaultSubobject<UInventoryActorComponent>(TEXT("Inventory Component"));
 }
 
 UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
 {
-	if (Index >= InventoryItems.Num() || Index > 0)
-	{
-		return nullptr;
-	}
-	return InventoryItems[Index];
+	return InventoryComponent -> GetItemAtIndex(Index);
 }
 
 void AA01_TankGamePlayerPawn::DeleteItemAtIndex(int32 Index)
 {
-	if (Index >= InventoryItems.Num() || Index < 0)
-	{
-		return;
-	}
-	InventoryItems.RemoveAt(Index);
-	InventoryWidget->RefreshInventory(InventoryItems);
-}
-
-void AA01_TankGamePlayerPawn::CreateDefaultItems()
-{
-	UItemObject* TempItem;
-	TempItem = NewObject<UItemObject>();
-	TempItem -> SetName("Health");
-	TempItem ->SetDescription("A potion to recover lost health");
-	InventoryItems.Add(TempItem);
-	TempItem = NewObject<UItemObject>();
-	TempItem -> SetName("Speed");
-	TempItem -> SetDescription("Makes you faster for 10 seconds");
-	InventoryItems.Add(TempItem);
-	TempItem = NewObject<UItemObject>();
-	TempItem -> SetName("Shrink");
-	TempItem -> SetDescription("Makes you shrink for 10 seconds");
-	InventoryItems.Add(TempItem);
-	TempItem = NewObject<UItemObject>();
-	TempItem -> SetName("Freeze");
-	TempItem -> SetDescription("Makes you freeze time for 10 seconds");
-	InventoryItems.Add(TempItem);
-	// InventoryWidget -> RefreshInventory(InventoryItems);
+	InventoryComponent -> DeleteItemAtIndex(Index);
+	InventoryWidget -> RefreshInventory(InventoryComponent-> GetAllItems());
 }
 
 void AA01_TankGamePlayerPawn::Move(const FInputActionValue& Value)
@@ -107,27 +79,12 @@ void AA01_TankGamePlayerPawn::MoveEnd()
 
 void AA01_TankGamePlayerPawn::ToggleInventory()
 {
-	APlayerController* PlayerController = Cast<APlayerController>(Controller);
+	InventoryWidget -> RefreshInventory(InventoryComponent -> GetAllItems());
+}
 
-	if (!PlayerController)
-		return;
-
-	if(bIsInventoryOpen)
-	{
-		PlayerController->SetInputMode
-	   (FInputModeGameOnly());
-		InventoryWidget->RemoveFromParent();
-		PlayerController->bShowMouseCursor = false;
-	}
-	else {
-		InventoryWidget->AddToViewport();
-		InventoryWidget->RefreshInventory
-	   (InventoryItems);
-		PlayerController->SetInputMode
-	   (FInputModeGameAndUI());
-		PlayerController->bShowMouseCursor = true;
-	}
-	bIsInventoryOpen = !bIsInventoryOpen;
+bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
+{
+	return InventoryComponent -> AddItem(NewItem);
 }
 
 // Called when the game starts or when spawned
@@ -149,7 +106,7 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 			// InventoryWidget->AddToViewport();
 			InventoryWidget->Owner = this; 
 		}
-		CreateDefaultItems();
+		// CreateDefaultItems();
 	}
 }
 
