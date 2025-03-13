@@ -97,6 +97,8 @@ public:
 	UStaticMeshComponent* WheelRightFour;
 
 	bool AddItem(UItemObject* NewItem);
+
+	void UseItem(int32 Index);
 		
 protected:
 	// Called when the game starts or when spawned

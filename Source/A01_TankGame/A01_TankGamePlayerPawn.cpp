@@ -87,6 +87,12 @@ bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
 	return InventoryComponent -> AddItem(NewItem);
 }
 
+void AA01_TankGamePlayerPawn::UseItem(int32 Index)
+{
+	InventoryComponent -> UseItemAtIndex(Index, this);
+	InventoryWidget -> RefreshInventory(InventoryComponent -> GetAllItems());
+}
+
 // Called when the game starts or when spawned
 void AA01_TankGamePlayerPawn::BeginPlay()
 {
