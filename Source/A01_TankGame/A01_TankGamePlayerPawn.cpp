@@ -98,6 +98,9 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 {
 	Super::BeginPlay();
 
+	// Force the RootComponent to be movable (?)
+	RootComponent->SetMobility(EComponentMobility::Type::Movable);
+
 	//Add Input Mapping Context
 	if (APlayerController* PlayerController = Cast<APlayerController>(Controller))
 	{
