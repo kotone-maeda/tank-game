@@ -79,7 +79,26 @@ void AA01_TankGamePlayerPawn::MoveEnd()
 
 void AA01_TankGamePlayerPawn::ToggleInventory()
 {
-	InventoryWidget -> RefreshInventory(InventoryComponent -> GetAllItems());
+	APlayerController* PlayerController = Cast<APlayerController>(Controller);
+
+	if (!PlayerController)
+		return;
+
+	if (bIsInventoryOpen)
+	{
+		PlayerController -> SetInputMode(FInputModeGameOnly());
+		InventoryWidget -> RemoveFromParent();
+		PlayerController -> bShowMouseCursor = false;
+	}
+	else
+	{
+		InventoryWidget -> AddToViewport();
+		InventoryWidget -> RefreshInventory(InventoryComponent -> GetAllItems());
+		PlayerController -> SetInputMode(FInputModeGameAndUI());
+		PlayerController -> bShowMouseCursor = true;
+	}
+
+	bIsInventoryOpen = !bIsInventoryOpen;
 }
 
 bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
