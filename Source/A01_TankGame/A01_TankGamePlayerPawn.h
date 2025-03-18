@@ -99,6 +99,11 @@ public:
 	bool AddItem(UItemObject* NewItem);
 
 	void UseItem(int32 Index);
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float CurrentHealth = 100;
+
+	void DamageTank(float Damage);
 		
 protected:
 	// Called when the game starts or when spawned
