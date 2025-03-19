@@ -60,6 +60,9 @@ public:
 		void MoveEnd();
 	UFUNCTION()
 		void ToggleInventory();
+	
+	// UFUNCTION()
+	// 	void ShrinkTankScale(FVector Scale);
 
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 	UStaticMeshComponent* TankBody;

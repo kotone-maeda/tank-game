@@ -101,6 +101,11 @@ void AA01_TankGamePlayerPawn::ToggleInventory()
 	bIsInventoryOpen = !bIsInventoryOpen;
 }
 
+//void AA01_TankGamePlayerPawn::ShrinkTankScale(FVector Scale)
+//{
+//	TankBodySetActorScale3D(Scale);
+//}
+
 bool AA01_TankGamePlayerPawn::AddItem(UItemObject* NewItem)
 {
 	return InventoryComponent -> AddItem(NewItem);
