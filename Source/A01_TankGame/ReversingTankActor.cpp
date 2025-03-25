@@ -11,8 +11,8 @@ AReversingTankActor::AReversingTankActor()
 
 	MovementSpeed = 100;
 	ToleranceThreshold = MovementSpeed /10;
-	GoalIndex = 0;
-	bIsReversing = true;
+	GoalIndex = 1;
+	bIsReversing = false; // True if GoalIndex is 0 otherwise false
 
 	//Create a Root Component to attach everything to
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
