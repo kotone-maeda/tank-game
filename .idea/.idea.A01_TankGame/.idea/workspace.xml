@@ -13,8 +13,6 @@
   <component name="ChangeListManager">
     <list default="true" id="8d86e80b-58e5-44c1-a73f-49cab6228032" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/ReversingTankActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/ReversingTankActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -26,6 +24,10 @@
   </component>
   <component name="HighlightingSettingsPerFile">
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Runtime/Engine/Classes/Engine/StaticMeshActor.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Runtime/Engine/Classes/GameFramework/Actor.h" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -165,7 +167,9 @@
       <workItem from="1742458871560" duration="406000" />
       <workItem from="1742872593902" duration="203000" />
       <workItem from="1742872828296" duration="488000" />
-      <workItem from="1742873345530" duration="2155000" />
+      <workItem from="1742873345530" duration="2815000" />
+      <workItem from="1742876248878" duration="182000" />
+      <workItem from="1742876462909" duration="1493000" />
     </task>
     <servers />
   </component>
