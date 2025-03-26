@@ -3,6 +3,7 @@
 
 #include "TurretActor.h"
 #include "Projectile.h"
+#include "Kismet/KismetMathLibrary.h"
 
 // Sets default values
 ATurretActor::ATurretActor()
@@ -15,8 +16,9 @@ ATurretActor::ATurretActor()
 	FieldOfView = 45;
 	TurretRange = 1000;
 
-	//Create a Root Component to attach everything to
+	// Create a Root Component to attach everything to
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
+
 	// Setup Tank Mesh Components
 	TankBody = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Body"));
 	TankBody -> SetupAttachment(RootComponent);
@@ -24,21 +26,26 @@ ATurretActor::ATurretActor()
 	TankTurret -> SetupAttachment(TankBody);
 	TankBarrel = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Tank Barrel"));
 	TankBarrel -> SetupAttachment(TankTurret);
+
 	// Setup each of the wheels. These are attached to the tank body
 	WheelLeftOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left One"));
 	WheelLeftTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Two"));
 	WheelLeftThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Three"));
 	WheelLeftFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Left Four"));
+	
 	WheelRightOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right One"));
 	WheelRightTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Two"));
 	WheelRightThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Three"));
 	WheelRightFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Four"));
+
 	BulletOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Bullet Offset"));
 	BulletOffset -> SetupAttachment(RootComponent);
+
 	WheelLeftOne -> SetupAttachment(TankBody);
 	WheelLeftTwo -> SetupAttachment(TankBody);
 	WheelLeftThree -> SetupAttachment(TankBody);
 	WheelLeftFour -> SetupAttachment(TankBody);
+
 	WheelRightOne -> SetupAttachment(TankBody);
 	WheelRightTwo -> SetupAttachment(TankBody);
 	WheelRightThree -> SetupAttachment(TankBody);
@@ -49,7 +56,8 @@ ATurretActor::ATurretActor()
 void ATurretActor::BeginPlay()
 {
 	Super::BeginPlay();
-	TurretTarget = GetWorld()->GetFirstPlayerController()->GetPawn();
+
+	TurretTarget = GetWorld() -> GetFirstPlayerController() -> GetPawn();
 }
 
 // Called every frame
@@ -57,48 +65,53 @@ void ATurretActor::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	if(!bCanShoot)
+	if (!bCanShoot)
 	{
-        ReloadTimer += DeltaTime;
-		if(ReloadTimer >= ShootingDelay)
+		ReloadTimer += DeltaTime;
+		if (ReloadTimer >= ShootingDelay)
 		{
 			bCanShoot = true;
 			ReloadTimer = 0;
 		}
-    }
-    
-    if(!TurretTarget)
-    {
-    	TurretTarget = GetWorld()->GetFirstPlayerController()->GetPawn();
-    }
-	if(!TurretTarget)
-        return;
-    if(!ProjectileClass)
-        return;
-     
-    if(bCanShoot && FVector::Distance(GetActorLocation(), TurretTarget -> GetActorLocation()) <= TurretRange)
-    {
-	    FVector Location = GetActorLocation();
-    	FVector Direction = TurretTarget -> GetActorLocation() - Location;
-    	Direction.Normalize();
-    	FVector Forward = GetActorForwardVector();
+	}
 
-    	float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
-    	float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
-    	if(RotationAngleDeg <= FieldOfView)
-    	{
-    		FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
-    		SpawnParameters.bNoFail = false;
-    		SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-    		FVector SpawnLocation = Location + BulletOffset -> GetRelativeLocation();
-    		FRotator ProjectileRot = Direction.Rotation();
-    		AProjectile* Projectile = Cast<AProjectile>(GetWorld()->SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
-    		if (Projectile)
-    		{
-    			Projectile -> Parent = this;
-    			bCanShoot = false;
-    		}
-    	}
-    }
+	if (!TurretTarget)
+		return;
+	if (!ProjectileClass)
+		return;
+
+	if (FVector::Distance(GetActorLocation(), TurretTarget -> GetActorLocation()) <= TurretRange)
+	{
+		FVector Location = GetActorLocation();
+		FVector Direction = TurretTarget -> GetActorLocation() - Location;
+		Direction.Normalize();
+		FVector Forward = GetActorForwardVector();
+
+		float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
+
+		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+
+		if (RotationAngleDeg <= FieldOfView)
+		{
+			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+			TankTurret -> SetRelativeRotation(XRotation);
+
+			if (bCanShoot)
+			{
+				FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+				SpawnParameters.bNoFail = false;
+				SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+				FVector SpawnLocation = Location + BulletOffset->GetRelativeLocation();
+				FRotator ProjectileRot = Direction.Rotation();
+				AProjectile* Projectile = Cast<AProjectile>(GetWorld() -> SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters));
+
+				if (Projectile)
+				{
+					Projectile->Parent = this;
+					bCanShoot = false;
+				}
+			}
+		}
+	}
 }
-
