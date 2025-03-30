@@ -13,7 +13,6 @@
   <component name="ChangeListManager">
     <list default="true" id="8d86e80b-58e5-44c1-a73f-49cab6228032" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_A01TankGamePlayerPawn.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_A01TankGamePlayerPawn.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -175,7 +174,9 @@
       <workItem from="1742878231847" duration="345000" />
       <workItem from="1742878615141" duration="377000" />
       <workItem from="1742879021010" duration="2452000" />
-      <workItem from="1742970071379" duration="1132000" />
+      <workItem from="1742970071379" duration="1731000" />
+      <workItem from="1743063695526" duration="2070000" />
+      <workItem from="1743311209763" duration="1402000" />
     </task>
     <servers />
   </component>

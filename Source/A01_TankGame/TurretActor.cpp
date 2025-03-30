@@ -94,7 +94,7 @@ void ATurretActor::Tick(float DeltaTime)
 		if (RotationAngleDeg <= FieldOfView)
 		{
 			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
-			TankTurret -> SetRelativeRotation(XRotation);
+			TankTurret -> SetRelativeRotation(XRotation - GetActorRotation());
 
 			if (bCanShoot)
 			{
