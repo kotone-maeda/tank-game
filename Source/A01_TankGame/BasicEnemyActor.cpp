@@ -3,6 +3,7 @@
 
 #include "BasicEnemyActor.h"
 #include "A01_TankGamePlayerPawn.h"
+#include "Projectile.h"
 #include "Kismet/KismetMathLibrary.h"
 
 // Sets default values
@@ -14,6 +15,14 @@ ABasicEnemyActor::ABasicEnemyActor()
 	Target = nullptr;
 	DamageAmount = 50;
 	EnemySpeed = 200;
+
+	ShootingDelay = 2;
+	ShootingSpeed = 2000;
+	bCanShoot = false;
+	FieldOfView = 45;
+	ShootingRange = 400;
+	ShootingDamageAmount = 20;
+	AmmunitionCount = 12;
 
 	// Create a Root Component to attach everything to
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
@@ -36,6 +45,9 @@ ABasicEnemyActor::ABasicEnemyActor()
 	WheelRightTwo = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Two"));
 	WheelRightThree = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Three"));
 	WheelRightFour = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Wheel Right Four"));
+
+	BulletOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Bullet Offset"));
+	BulletOffset -> SetupAttachment(RootComponent);
 
 	WheelLeftOne -> SetupAttachment(TankBody);
 	WheelLeftTwo -> SetupAttachment(TankBody);
@@ -78,11 +90,59 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 	FVector Direction = Target -> GetActorLocation() - GetActorLocation();
 	Direction.Z = 0;
 	Direction.Normalize();
-	FVector NewLocation = GetActorLocation() + (Direction * EnemySpeed * DeltaTime);
 
-	FRotator EnemyRotation = UKismetMathLibrary::MakeRotFromX(Direction);
-	EnemyRotation.Pitch = 0;
-	EnemyRotation.Roll = 0;
-	SetActorLocationAndRotation(NewLocation, EnemyRotation);
+	if (!bCanShoot)
+	{
+		ReloadTimer += DeltaTime;
+		if (ReloadTimer >= ShootingDelay)
+		{
+			bCanShoot = true;
+			ReloadTimer = 0;
+		}
+	}
+	
+	if (!ProjectileClass)
+		return;
+
+	if (FVector::Distance(GetActorLocation(), Target -> GetActorLocation()) <= ShootingRange && AmmunitionCount > 0)
+	{
+		FVector Forward = GetActorForwardVector();
+
+		float RotationAngleRad = FMath::Acos(Forward.Dot(Direction));
+
+		float RotationAngleDeg = FMath::RadiansToDegrees(RotationAngleRad);
+
+		if (RotationAngleDeg <= FieldOfView)
+		{
+			FRotator XRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+			TankTurret -> SetRelativeRotation(XRotation - GetActorRotation());
+
+			if (bCanShoot)
+			{
+				FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+				SpawnParameters.bNoFail = false;
+				SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+				FVector SpawnLocation = GetActorLocation() + BulletOffset->GetRelativeLocation();
+				FRotator ProjectileRot = Direction.Rotation();
+
+				if (AProjectile* Projectile = Cast<AProjectile>(GetWorld() -> SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters)))
+				{
+					Projectile->Parent = this;
+					Projectile->DamageAmount = ShootingDamageAmount;
+					Projectile->MovementSpeed = ShootingSpeed;
+					AmmunitionCount--;
+					bCanShoot = false;
+				}
+			}
+		}
+	} else {
+		FVector NewLocation = GetActorLocation() + (Direction * EnemySpeed * DeltaTime);
+		FRotator EnemyRotation = UKismetMathLibrary::MakeRotFromX(Direction);
+		EnemyRotation.Pitch = 0;
+		EnemyRotation.Roll = 0;
+		SetActorLocationAndRotation(NewLocation, EnemyRotation);
+	}
+	
 }
 

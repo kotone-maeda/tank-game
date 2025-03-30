@@ -24,6 +24,33 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	float DamageAmount;
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<class AProjectile> ProjectileClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float ShootingDelay;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float ShootingSpeed;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float FieldOfView;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float ShootingRange;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	float ShootingDamageAmount;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	int32 AmmunitionCount;
+	
+	UPROPERTY(EditAnywhere)
+	USceneComponent* BulletOffset;
+
+	bool bCanShoot;
+	float ReloadTimer;
+
 	UFUNCTION()
 	void OnEnemyCollision(UPrimitiveComponent* OverlappedComponent, AActor* OtherActor, UPrimitiveComponent* OtherComponent,
 		int32 OtherBodyIndex, bool bFromSweep, const FHitResult& SweepResult);
