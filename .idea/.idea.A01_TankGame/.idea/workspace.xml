@@ -11,12 +11,10 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="8d86e80b-58e5-44c1-a73f-49cab6228032" name="Changes" comment="">
+    <list default="true" id="8d86e80b-58e5-44c1-a73f-49cab6228032" name="Changes" comment="Created OrbitingShields class and implemented h and a constructor in cpp file">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_BasicEnemyActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_BasicEnemyActor.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/BasicEnemyActor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.h" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -181,7 +179,8 @@
       <workItem from="1742970071379" duration="1731000" />
       <workItem from="1743063695526" duration="2070000" />
       <workItem from="1743311209763" duration="14087000" />
-      <workItem from="1743327217762" duration="1936000" />
+      <workItem from="1743327217762" duration="3369000" />
+      <workItem from="1743403946562" duration="2863000" />
     </task>
     <task id="LOCAL-00001" summary="Updated Tick() in TurretActor.">
       <option name="closed" value="true" />
@@ -215,7 +214,23 @@
       <option name="project" value="LOCAL" />
       <updated>1743319468768</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Updated the enemy to shoot the player when in range">
+      <option name="closed" value="true" />
+      <created>1743337944563</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743337944563</updated>
+    </task>
+    <task id="LOCAL-00006" summary="Created OrbitingShields class and implemented h and a constructor in cpp file">
+      <option name="closed" value="true" />
+      <created>1743405878441</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1743405878441</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -229,6 +244,8 @@
     <MESSAGE value="Created BasicEnemyActor c++ files." />
     <MESSAGE value="Created BP_BasicEnemyActor" />
     <MESSAGE value="Created EnemySpawnerActor and its BP." />
-    <option name="LAST_COMMIT_MESSAGE" value="Created EnemySpawnerActor and its BP." />
+    <MESSAGE value="Updated the enemy to shoot the player when in range" />
+    <MESSAGE value="Created OrbitingShields class and implemented h and a constructor in cpp file" />
+    <option name="LAST_COMMIT_MESSAGE" value="Created OrbitingShields class and implemented h and a constructor in cpp file" />
   </component>
 </project>

@@ -25,6 +25,41 @@ AOrbitingShields::AOrbitingShields()
 
 }
 
+void AOrbitingShields::UpdateShieldPositions(float DeltaTime)
+{
+	if (!Target) return;
+
+	FVector Center = Target->GetActorLocation();
+	// float Time = GetWorld()->GetTimeSeconds();
+
+	float AngleOffset = 90.0f;
+
+	for (int i = 0; i < 4; ++i)
+	{
+		float Angle = (OrbitSpeed * DeltaTime) + FMath::DegreesToRadians(i * AngleOffset);
+		float X = OrbitDistance * FMath::Cos(Angle);
+		float Y = OrbitDistance * FMath::Sin(Angle);
+		FVector NewLocation = Center + FVector(X, Y, 0);
+
+		switch (i)
+		{
+		case 0:
+			ShieldOne->SetWorldLocation(NewLocation);
+			break;
+		case 1:
+			ShieldTwo->SetWorldLocation(NewLocation);
+			break;
+		case 2:
+			ShieldThree->SetWorldLocation(NewLocation);
+			break;
+		case 3:
+			ShieldFour->SetWorldLocation(NewLocation);
+			break;
+		}
+	}
+}
+
+
 // Called when the game starts or when spawned
 void AOrbitingShields::BeginPlay()
 {
@@ -37,6 +72,6 @@ void AOrbitingShields::Tick(float DeltaTime)
 {
 	Super::Tick(DeltaTime);
 
-	
+	UpdateShieldPositions(DeltaTime);
 }
 
