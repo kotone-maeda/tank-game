@@ -22,7 +22,7 @@ public:
 	float OrbitSpeed;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	AActor* Target;
+	AActor* Parent;
 
 	UPROPERTY(EditAnywhere, Category="Shield")
 	UStaticMeshComponent* ShieldOne;

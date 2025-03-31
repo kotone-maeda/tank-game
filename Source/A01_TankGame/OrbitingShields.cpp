@@ -11,7 +11,6 @@ AOrbitingShields::AOrbitingShields()
 
 	OrbitDistance = 200;
 	OrbitSpeed = 100;
-	Target = nullptr;
 
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
 	ShieldOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Shield One"));
@@ -27,9 +26,9 @@ AOrbitingShields::AOrbitingShields()
 
 void AOrbitingShields::UpdateShieldPositions(float DeltaTime)
 {
-	if (!Target) return;
+	if (!Parent) return;
 
-	FVector Center = Target->GetActorLocation();
+	FVector Center = Parent->GetActorLocation();
 	// float Time = GetWorld()->GetTimeSeconds();
 
 	float AngleOffset = 90.0f;
