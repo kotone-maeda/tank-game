@@ -11,7 +11,7 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="27544715-b365-4e85-9906-0a425fd7a120" name="Changes" comment="Implemented Shoot() and Changed Projectile.cpp so that enemy disappears when they get hit.">
+    <list default="true" id="27544715-b365-4e85-9906-0a425fd7a120" name="Changes" comment="Implemented turning functions.">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
     </list>
@@ -24,6 +24,7 @@
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="HighlightingSettingsPerFile">
+    <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" root0="SKIP_HIGHLIGHTING" />
     <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/A01_TankGamePlayerPawn.h" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
@@ -138,7 +139,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1743481186578</updated>
-      <workItem from="1743481190692" duration="2444000" />
+      <workItem from="1743481190692" duration="3048000" />
     </task>
     <task id="LOCAL-00001" summary="Added features to shoot.(Not implement functions to shoot yet)">
       <option name="closed" value="true" />
@@ -156,7 +157,23 @@
       <option name="project" value="LOCAL" />
       <updated>1743483374327</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="Created 3 Inputs.">
+      <option name="closed" value="true" />
+      <created>1743483766662</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1743483766663</updated>
+    </task>
+    <task id="LOCAL-00004" summary="Implemented turning functions.">
+      <option name="closed" value="true" />
+      <created>1743483805719</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1743483805719</updated>
+    </task>
+    <option name="localTasksCounter" value="5" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -168,6 +185,8 @@
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Added features to shoot.(Not implement functions to shoot yet)" />
     <MESSAGE value="Implemented Shoot() and Changed Projectile.cpp so that enemy disappears when they get hit." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented Shoot() and Changed Projectile.cpp so that enemy disappears when they get hit." />
+    <MESSAGE value="Created 3 Inputs." />
+    <MESSAGE value="Implemented turning functions." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented turning functions." />
   </component>
 </project>

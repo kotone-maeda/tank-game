@@ -140,6 +140,8 @@ void AA01_TankGamePlayerPawn::Turn(const FInputActionValue& Value)
 
 void AA01_TankGamePlayerPawn::RotateTurret(const FInputActionValue& Value)
 {
+	float InputAxis = Value.Get<float>();
+	RotateTurretAxis = InputAxis;
 }
 
 //void AA01_TankGamePlayerPawn::ShrinkTankScale(FVector Scale)
@@ -203,6 +205,7 @@ void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 	if (MovementAxis.Size() > 0) {
 		FVector MovementAmount = MovementAxis;
 		MovementAmount.Normalize();
+		MovementAmount = GetActorForwardVector().Rotation().RotateVector(MovementAmount);
 		MovementAmount *= TankSpeed * DeltaTime;
 		SetActorLocation(MovementAmount + GetActorLocation());
 	}
@@ -214,6 +217,14 @@ void AA01_TankGamePlayerPawn::Tick(float DeltaTime)
 		FRotator NewRotation = CurrentRotation + FRotator(0, RotationAmount, 0);
 		SetActorRotation(NewRotation);
 		GetController() -> SetControlRotation(NewRotation);
+	}
+
+	if (RotateTurretAxis != 0)
+	{
+		FRotator CurrentRotation = TankTurret -> GetRelativeRotation();
+		float RotationAmount = TurnSpeed * DeltaTime * RotateTurretAxis;
+		FRotator NewRotation = CurrentRotation + FRotator(0, RotationAmount, 0);
+		TankTurret -> SetRelativeRotation(NewRotation);
 	}
 }
 
