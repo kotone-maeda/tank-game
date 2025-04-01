@@ -3,6 +3,7 @@
 
 #include "A01_TankGamePlayerPawn.h"
 #include "InventoryActorComponent.h"
+#include "Projectile.h"
 
 // Sets default values
 AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
@@ -107,6 +108,26 @@ void AA01_TankGamePlayerPawn::ToggleInventory()
 
 void AA01_TankGamePlayerPawn::Shoot()
 {
+	if (!ProjectileClass)
+		return;
+
+	FActorSpawnParameters SpawnParameters = FActorSpawnParameters();
+	SpawnParameters.bNoFail = false;
+	SpawnParameters.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+
+	FRotator ProjectileRot = TankBarrel -> GetRightVector().Rotation();
+	FVector BarrelOffsetLocation = TankBarrelOffset -> GetRelativeLocation();
+	FVector OffsetLocation = FVector(BarrelOffsetLocation.Y, BarrelOffsetLocation.X, BarrelOffsetLocation.Z);
+	OffsetLocation = ProjectileRot.RotateVector(OffsetLocation);
+	FVector SpawnLocation = GetActorLocation() + OffsetLocation;
+
+	AProjectile* Projectile = Cast<AProjectile>(GetWorld() -> SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot,
+		SpawnParameters));
+
+	if (Projectile)
+	{
+		Projectile -> Parent = this;
+	}
 }
 
 void AA01_TankGamePlayerPawn::Turn(const FInputActionValue& Value)
