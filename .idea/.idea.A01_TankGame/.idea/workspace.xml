@@ -11,9 +11,13 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="27544715-b365-4e85-9906-0a425fd7a120" name="Changes" comment="Implemented turning functions.">
+    <list default="true" id="27544715-b365-4e85-9906-0a425fd7a120" name="Changes" comment="">
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_SpikeTrapActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_SpikeTrapActor.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -28,28 +32,28 @@
     <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/A01_TankGamePlayerPawn.h" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
-  <component name="ProjectColorInfo"><![CDATA[{
-  "customColor": "",
-  "associatedIndex": 5
-}]]></component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
   <component name="ProjectId" id="2v71EIJkg90ugCoExpfvMyEykEb" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "master",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;master&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="RunManager" selected="C/C++ Project.A01_TankGame">
     <configuration name="A01_TankGame" type="CppProject" factoryName="C++ Project">
       <configuration_1 setup="1">
@@ -127,7 +131,10 @@
       <method v="2" />
     </configuration>
     <configuration default="true" type="docker-deploy" factoryName="dockerfile" temporary="true">
-      <deployment type="dockerfile" />
+      <deployment type="dockerfile">
+        <settings />
+      </deployment>
+      <EXTENSION ID="com.jetbrains.rider.docker.debug" isFastModeEnabled="true" isSslEnabled="false" />
       <method v="2" />
     </configuration>
   </component>
@@ -139,7 +146,9 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1743481186578</updated>
-      <workItem from="1743481190692" duration="3048000" />
+      <workItem from="1743481190692" duration="3442000" />
+      <workItem from="1743486721032" duration="4000" />
+      <workItem from="1743486785791" duration="176000" />
     </task>
     <task id="LOCAL-00001" summary="Added features to shoot.(Not implement functions to shoot yet)">
       <option name="closed" value="true" />
@@ -173,7 +182,15 @@
       <option name="project" value="LOCAL" />
       <updated>1743483805719</updated>
     </task>
-    <option name="localTasksCounter" value="5" />
+    <task id="LOCAL-00005" summary="Updated Tick to turn the turret and the tank. Implemented RotateTurret().">
+      <option name="closed" value="true" />
+      <created>1743484407823</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1743484407823</updated>
+    </task>
+    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -187,6 +204,7 @@
     <MESSAGE value="Implemented Shoot() and Changed Projectile.cpp so that enemy disappears when they get hit." />
     <MESSAGE value="Created 3 Inputs." />
     <MESSAGE value="Implemented turning functions." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented turning functions." />
+    <MESSAGE value="Updated Tick to turn the turret and the tank. Implemented RotateTurret()." />
+    <option name="LAST_COMMIT_MESSAGE" value="Updated Tick to turn the turret and the tank. Implemented RotateTurret()." />
   </component>
 </project>

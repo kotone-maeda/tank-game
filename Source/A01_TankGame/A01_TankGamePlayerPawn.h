@@ -150,3 +150,5 @@ public:
 	class UInventoryActorComponent* InventoryComponent;
 
 };
+
+DECLARE_LOG_CATEGORY_EXTERN(EnemyMovement, Display, All);
