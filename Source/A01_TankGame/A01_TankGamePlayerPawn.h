@@ -60,9 +60,28 @@ public:
 		void MoveEnd();
 	UFUNCTION()
 		void ToggleInventory();
-	
-	// UFUNCTION()
-	// 	void ShrinkTankScale(FVector Scale);
+
+	// For shooting action...
+	UPROPERTY(EditAnywhere)
+		UInputAction* ShootAction;
+	UPROPERTY(EditAnywhere)
+		UInputAction* TurnAction;
+	UPROPERTY(EditAnywhere)
+		UInputAction* RotateTurretAction;
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+		TSubclassOf<class AProjectile> ProjectileClass;
+	UPROPERTY(EditAnywhere)
+		USceneComponent* TankBarrelOffset;
+	float TurnAxis;
+	float RotateTurretAxis;
+	UPROPERTY(EditAnywhere)
+		float TurnSpeed;
+	UFUNCTION()
+		void Shoot();
+	UFUNCTION()
+		void Turn(const FInputActionValue& Value);
+	UFUNCTION()
+		void RotateTurret(const FInputActionValue& Value);
 
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 	UStaticMeshComponent* TankBody;

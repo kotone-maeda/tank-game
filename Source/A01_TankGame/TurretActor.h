@@ -19,6 +19,9 @@ public:
 	TSubclassOf<class AProjectile> ProjectileClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<class AOrbitingShields> OrbitingShieldsClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
     float ShootingDelay;
 	
     UPROPERTY(EditAnywhere, BlueprintReadWrite)

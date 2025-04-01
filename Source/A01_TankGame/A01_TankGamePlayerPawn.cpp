@@ -53,6 +53,10 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	bIsInventoryOpen = false;
 
 	InventoryComponent = CreateDefaultSubobject<UInventoryActorComponent>(TEXT("Inventory Component"));
+
+	TankBarrelOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Tank Barrel Offset"));
+	TankBarrelOffset -> SetupAttachment(TankBarrel);
+	TurnSpeed = 90;
 }
 
 UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
@@ -99,6 +103,18 @@ void AA01_TankGamePlayerPawn::ToggleInventory()
 	}
 
 	bIsInventoryOpen = !bIsInventoryOpen;
+}
+
+void AA01_TankGamePlayerPawn::Shoot()
+{
+}
+
+void AA01_TankGamePlayerPawn::Turn(const FInputActionValue& Value)
+{
+}
+
+void AA01_TankGamePlayerPawn::RotateTurret(const FInputActionValue& Value)
+{
 }
 
 //void AA01_TankGamePlayerPawn::ShrinkTankScale(FVector Scale)
@@ -180,6 +196,13 @@ void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerI
 
 		// Open/ Close Inventory
 		EnhancedInputComponent -> BindAction(InventoryAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::ToggleInventory);
+
+		EnhancedInputComponent -> BindAction(ShootAction, ETriggerEvent::Started, this, &AA01_TankGamePlayerPawn::Shoot);
+		EnhancedInputComponent -> BindAction(TurnAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::Turn);
+		EnhancedInputComponent -> BindAction(TurnAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+		EnhancedInputComponent -> BindAction(RotateTurretAction, ETriggerEvent::Triggered, this, &AA01_TankGamePlayerPawn::RotateTurret);
+		EnhancedInputComponent -> BindAction(RotateTurretAction, ETriggerEvent::Completed, this, &AA01_TankGamePlayerPawn::MoveEnd);
+
 	}
 }
 
