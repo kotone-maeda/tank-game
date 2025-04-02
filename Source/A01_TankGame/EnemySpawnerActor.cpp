@@ -43,40 +43,10 @@ void AEnemySpawnerActor::SpawnEnemy()
 	}
 }
 
-void AEnemySpawnerActor::SpawnShields()
-{
-	if (!ShieldsOffset)
-	{
-		UE_LOG(LogTemp, Error, TEXT("Enemy ShieldsOffset is nullptr!"));
-		return;
-	}
-	if (Shields)
-	{
-		return;
-	}
-	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
-	SpawnParams.bNoFail = false;
-	SpawnParams.Owner = this;
-	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	FVector SpawnLocation = GetActorLocation() + ShieldsOffset->GetRelativeLocation();
-	
-	Shields = Cast<AOrbitingShields>(GetWorld()->SpawnActor(OrbitingShieldsClass, &SpawnLocation, &FRotator::ZeroRotator, SpawnParams));
-	
-	if (Shields)
-	{
-		Shields->Parent = this;
-		FVector Offset = ShieldsOffset->GetRelativeLocation();
-		UE_LOG(LogTemp, Warning, TEXT("ShieldsOffset location: X=%f, Y=%f, Z=%f"), Offset.X, Offset.Y, Offset.Z);
-		UE_LOG(LogTemp, Warning, TEXT("Spawn Location: X=%f, Y=%f, Z=%f"), SpawnLocation.X, SpawnLocation.Y, SpawnLocation.Z);
-	}
-}
-
 // Called when the game starts or when spawned
 void AEnemySpawnerActor::BeginPlay()
 {
 	Super::BeginPlay();
-
-	SpawnShields();
 
 	EnemyTarget = GetWorld() -> GetFirstPlayerController() -> GetPawn();
 	GetWorld() -> GetTimerManager().SetTimer(SpawnTimer, this, &AEnemySpawnerActor::SpawnEnemy, SpawningDelay, true);
