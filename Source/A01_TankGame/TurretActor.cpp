@@ -52,17 +52,6 @@ ATurretActor::ATurretActor()
 	WheelRightTwo -> SetupAttachment(TankBody);
 	WheelRightThree -> SetupAttachment(TankBody);
 	WheelRightFour -> SetupAttachment(TankBody);
-
-	// FActorSpawnParameters SpawnParams;
-	//SpawnParams.Owner = this;
-	//SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
-	
-	//AOrbitingShields* Shields = GetWorld()->SpawnActor<AOrbitingShields>(AOrbitingShields::StaticClass(), GetActorLocation(), FRotator::ZeroRotator, SpawnParams);
-	
-	//if (Shields)
-	//{
-	//	Shields->Parent = this;
-	//}
 }
 
 // Called when the game starts or when spawned

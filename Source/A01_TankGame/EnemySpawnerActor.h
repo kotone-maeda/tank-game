@@ -19,6 +19,12 @@ public:
 	TSubclassOf<class ABasicEnemyActor> EnemyClass;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<class AOrbitingShields> OrbitingShieldsClass;
+
+	UPROPERTY(EditAnywhere)
+	USceneComponent* ShieldsOffset;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UStaticMeshComponent* SpawnerMesh;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)

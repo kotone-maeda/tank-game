@@ -11,13 +11,20 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="27544715-b365-4e85-9906-0a425fd7a120" name="Changes" comment="">
+    <list default="true" id="b83ec080-8b7b-4fc2-bd30-8507b084393a" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/.gitignore" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/.name" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/indexLayout.xml" beforeDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/vcs.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_SpikeTrapActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_SpikeTrapActor.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_EnemySpawnerActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_EnemySpawnerActor.uasset" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_OrbitingShields.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_OrbitingShields.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -27,22 +34,18 @@
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="HighlightingSettingsPerFile">
-    <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" root0="SKIP_HIGHLIGHTING" />
-    <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/A01_TankGamePlayerPawn.h" root0="SKIP_HIGHLIGHTING" />
-  </component>
-  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
   &quot;associatedIndex&quot;: 5
 }</component>
-  <component name="ProjectId" id="2v71EIJkg90ugCoExpfvMyEykEb" />
+  <component name="ProjectId" id="2v7e1CeJN0CZkwrycBVgEf2IO5U" />
   <component name="ProjectViewState">
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
   <component name="PropertiesComponent">{
   &quot;keyToString&quot;: {
+    &quot;C/C++ Project.A01_TankGame.executor&quot;: &quot;Debug&quot;,
     &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
     &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
     &quot;git-widget-placeholder&quot;: &quot;master&quot;,
@@ -68,6 +71,18 @@
         <option name="TERMINAL_INTERACTION_BEHAVIOR" value="AUTO_DETECT" />
         <option name="PROJECT_FILE_PATH" value="$PROJECT_DIR$/Intermediate/ProjectFiles/A01_TankGame.vcxproj" />
       </configuration_1>
+      <configuration_2 setup="1">
+        <option name="CONFIGURATION" value="DebugGame_Editor" />
+        <option name="PLATFORM" value="x64" />
+        <option name="CURRENT_LAUNCH_PROFILE" value="Local" />
+        <option name="EXE_PATH" value="$(LocalDebuggerCommand)" />
+        <option name="PROGRAM_PARAMETERS" value="$(LocalDebuggerCommandArguments)" />
+        <option name="WORKING_DIRECTORY" value="$(LocalDebuggerWorkingDirectory)" />
+        <option name="PASS_PARENT_ENVS" value="1" />
+        <option name="USE_EXTERNAL_CONSOLE" value="0" />
+        <option name="TERMINAL_INTERACTION_BEHAVIOR" value="AUTO_DETECT" />
+        <option name="PROJECT_FILE_PATH" value="$PROJECT_DIR$/Intermediate/ProjectFiles/A01_TankGame.vcxproj" />
+      </configuration_2>
       <option name="DEFAULT_PROJECT_PATH" value="$PROJECT_DIR$/Intermediate/ProjectFiles/A01_TankGame.vcxproj" />
       <option name="PROJECT_FILE_PATH" value="$PROJECT_DIR$/Intermediate/ProjectFiles/A01_TankGame.vcxproj" />
       <option name="AUTO_SELECT_PRIORITY" value="10010" />
@@ -141,70 +156,23 @@
   <component name="SpellCheckerSettings" RuntimeDictionaries="0" Folders="0" CustomDictionaries="0" DefaultDictionary="application-level" UseSingleDictionary="true" transferred="true" />
   <component name="TaskManager">
     <task active="true" id="Default" summary="Default task">
-      <changelist id="27544715-b365-4e85-9906-0a425fd7a120" name="Changes" comment="" />
-      <created>1743481186578</created>
+      <changelist id="b83ec080-8b7b-4fc2-bd30-8507b084393a" name="Changes" comment="" />
+      <created>1743500328225</created>
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
-      <updated>1743481186578</updated>
-      <workItem from="1743481190692" duration="3442000" />
-      <workItem from="1743486721032" duration="4000" />
-      <workItem from="1743486785791" duration="176000" />
+      <updated>1743500328225</updated>
+      <workItem from="1743500330535" duration="741000" />
+      <workItem from="1743517298235" duration="3308000" />
+      <workItem from="1743565287362" duration="764000" />
+      <workItem from="1743566447907" duration="1692000" />
     </task>
-    <task id="LOCAL-00001" summary="Added features to shoot.(Not implement functions to shoot yet)">
-      <option name="closed" value="true" />
-      <created>1743481400898</created>
-      <option name="number" value="00001" />
-      <option name="presentableId" value="LOCAL-00001" />
-      <option name="project" value="LOCAL" />
-      <updated>1743481400898</updated>
-    </task>
-    <task id="LOCAL-00002" summary="Implemented Shoot() and Changed Projectile.cpp so that enemy disappears when they get hit.">
-      <option name="closed" value="true" />
-      <created>1743483374327</created>
-      <option name="number" value="00002" />
-      <option name="presentableId" value="LOCAL-00002" />
-      <option name="project" value="LOCAL" />
-      <updated>1743483374327</updated>
-    </task>
-    <task id="LOCAL-00003" summary="Created 3 Inputs.">
-      <option name="closed" value="true" />
-      <created>1743483766662</created>
-      <option name="number" value="00003" />
-      <option name="presentableId" value="LOCAL-00003" />
-      <option name="project" value="LOCAL" />
-      <updated>1743483766663</updated>
-    </task>
-    <task id="LOCAL-00004" summary="Implemented turning functions.">
-      <option name="closed" value="true" />
-      <created>1743483805719</created>
-      <option name="number" value="00004" />
-      <option name="presentableId" value="LOCAL-00004" />
-      <option name="project" value="LOCAL" />
-      <updated>1743483805719</updated>
-    </task>
-    <task id="LOCAL-00005" summary="Updated Tick to turn the turret and the tank. Implemented RotateTurret().">
-      <option name="closed" value="true" />
-      <created>1743484407823</created>
-      <option name="number" value="00005" />
-      <option name="presentableId" value="LOCAL-00005" />
-      <option name="project" value="LOCAL" />
-      <updated>1743484407823</updated>
-    </task>
-    <option name="localTasksCounter" value="6" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
-  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
-    <MESSAGE value="Added features to shoot.(Not implement functions to shoot yet)" />
-    <MESSAGE value="Implemented Shoot() and Changed Projectile.cpp so that enemy disappears when they get hit." />
-    <MESSAGE value="Created 3 Inputs." />
-    <MESSAGE value="Implemented turning functions." />
-    <MESSAGE value="Updated Tick to turn the turret and the tank. Implemented RotateTurret()." />
-    <option name="LAST_COMMIT_MESSAGE" value="Updated Tick to turn the turret and the tank. Implemented RotateTurret()." />
   </component>
 </project>

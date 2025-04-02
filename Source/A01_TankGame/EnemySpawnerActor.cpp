@@ -3,6 +3,7 @@
 
 #include "EnemySpawnerActor.h"
 #include "BasicEnemyActor.h"
+#include "OrbitingShields.h"
 
 // Sets default values
 AEnemySpawnerActor::AEnemySpawnerActor()
@@ -13,6 +14,9 @@ AEnemySpawnerActor::AEnemySpawnerActor()
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root"));
 	SpawnerMesh = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Spawn Mesh"));
 	SpawnerMesh -> SetupAttachment(RootComponent);
+	ShieldsOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Bullet Offset"));
+	ShieldsOffset -> SetupAttachment(RootComponent);
+	
 	SpawningDelay = 5;
 	SpawnRadius = 800;
 }
@@ -43,6 +47,19 @@ void AEnemySpawnerActor::SpawnEnemy()
 void AEnemySpawnerActor::BeginPlay()
 {
 	Super::BeginPlay();
+
+	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
+	SpawnParams.bNoFail = false;
+	SpawnParams.Owner = this;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	FVector SpawnLocation = GetActorLocation() + ShieldsOffset->GetRelativeLocation();
+	
+	AOrbitingShields* Shields = Cast<AOrbitingShields>(GetWorld()->SpawnActor(OrbitingShieldsClass, &SpawnLocation, &FRotator::ZeroRotator, SpawnParams));
+	
+	if (Shields)
+	{
+		Shields->Parent = this;
+	}
 
 	EnemyTarget = GetWorld() -> GetFirstPlayerController() -> GetPawn();
 	GetWorld() -> GetTimerManager().SetTimer(SpawnTimer, this, &AEnemySpawnerActor::SpawnEnemy, SpawningDelay, true);

@@ -10,7 +10,8 @@ AOrbitingShields::AOrbitingShields()
 	PrimaryActorTick.bCanEverTick = true;
 
 	OrbitDistance = 200;
-	OrbitSpeed = 100;
+	OrbitSpeed = 1;
+	AccumulatedAngle = 0.0f;
 
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Root Component"));
 	ShieldOne = CreateDefaultSubobject<UStaticMeshComponent>(TEXT("Shield One"));
@@ -26,19 +27,17 @@ AOrbitingShields::AOrbitingShields()
 
 void AOrbitingShields::UpdateShieldPositions(float DeltaTime)
 {
-	if (!Parent) return;
+	//if (!Parent)
+	//	return;
 
-	FVector Center = Parent->GetActorLocation();
-	// float Time = GetWorld()->GetTimeSeconds();
-
-	float AngleOffset = 90.0f;
-
+	AccumulatedAngle += OrbitSpeed * DeltaTime;
+	
 	for (int i = 0; i < 4; ++i)
 	{
-		float Angle = (OrbitSpeed * DeltaTime) + FMath::DegreesToRadians(i * AngleOffset);
+		float Angle = AccumulatedAngle + FMath::DegreesToRadians(i * 90);
 		float X = OrbitDistance * FMath::Cos(Angle);
 		float Y = OrbitDistance * FMath::Sin(Angle);
-		FVector NewLocation = Center + FVector(X, Y, 0);
+		FVector NewLocation = Center + FVector(X, Y, Center.Z);
 
 		switch (i)
 		{
@@ -63,7 +62,7 @@ void AOrbitingShields::UpdateShieldPositions(float DeltaTime)
 void AOrbitingShields::BeginPlay()
 {
 	Super::BeginPlay();
-	
+	Center = GetActorLocation();
 }
 
 // Called every frame

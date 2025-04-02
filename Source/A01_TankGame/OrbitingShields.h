@@ -24,6 +24,8 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	AActor* Parent;
 
+	FVector Center;
+
 	UPROPERTY(EditAnywhere, Category="Shield")
 	UStaticMeshComponent* ShieldOne;
 	UPROPERTY(EditAnywhere, Category="Shield")
@@ -43,5 +45,6 @@ public:
 
 private:
 	void UpdateShieldPositions(float DeltaTime);
+	float AccumulatedAngle;
 
 };
