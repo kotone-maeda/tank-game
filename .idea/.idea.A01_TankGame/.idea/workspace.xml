@@ -12,19 +12,15 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="b83ec080-8b7b-4fc2-bd30-8507b084393a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/.name" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/indexLayout.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame.dir/.idea/vcs.xml" beforeDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_EnemySpawnerActor.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_EnemySpawnerActor.uasset" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Blueprints/BP_OrbitingShields.uasset" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Blueprints/BP_OrbitingShields.uasset" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/TurretActor.cpp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -33,6 +29,34 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="HighlightingSettingsPerFile">
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AITestSuite/Private/Tests/AITestsCommon.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AITestSuite/Public/AITestsCommon.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AITestSuite/Public/TestableEnsures.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/Android/AndroidDeviceDetection/Private/AndroidDeviceDetectionModule.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/Apple/MetalShaderFormat/Private/MetalShaderFormat.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/Apple/MetalShaderFormat/Private/MetalShaderFormat.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AssetTools/Private/AssetToolsLog.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AssetTools/Private/AssetTypeActions/AssetTypeActions_PhysicalMaterialMask.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AssetTools/Private/AssetViewUtils.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AudioFormatADPCM/Private/AudioFormatADPCM.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AudioFormatRad/Private/AudioFormatRad.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AutomationController/Private/AutomationControllerManager.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/AutomationController/Private/AutomationTelemetry.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/Datasmith/DatasmithExporter/Public/DatasmithDirectLink.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/DerivedDataCache/Private/DerivedDataBuildPrivate.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/DerivedDataCache/Private/DerivedDataLegacyCacheStore.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/DirectoryWatcher/Private/DirectoryWatcherPrivate.h" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Developer/Localization/Private/LocTextHelperTests.cpp" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/AutomationTool/AutomationUtils/HelpUtils.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/AutomationTool/SmartlingLocalization/SmartlingLocalization.Automation.csproj" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/Shared/EpicGames.Core/BinaryArchiveReader.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/Shared/EpicGames.UHT/Types/UhtFunction.cs" root0="FORCE_HIGHLIGHTING" />
+  </component>
+  <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="Toolset" />
   </component>
   <component name="ProjectColorInfo">{
   &quot;customColor&quot;: &quot;&quot;,
@@ -164,15 +188,28 @@
       <workItem from="1743500330535" duration="741000" />
       <workItem from="1743517298235" duration="3308000" />
       <workItem from="1743565287362" duration="764000" />
-      <workItem from="1743566447907" duration="1692000" />
+      <workItem from="1743566447907" duration="5649000" />
+      <workItem from="1743575603286" duration="1246000" />
     </task>
+    <task id="LOCAL-00001" summary="Implemented OrbitingShields and now they can rotate around. But cannot spawn at a object.">
+      <option name="closed" value="true" />
+      <created>1743568224687</created>
+      <option name="number" value="00001" />
+      <option name="presentableId" value="LOCAL-00001" />
+      <option name="project" value="LOCAL" />
+      <updated>1743568224688</updated>
+    </task>
+    <option name="localTasksCounter" value="2" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
     <option name="version" value="3" />
   </component>
+  <component name="UnityCheckinConfiguration" checkUnsavedScenes="true" />
   <component name="UnityProjectConfiguration" hasMinimizedUI="false" />
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
+    <MESSAGE value="Implemented OrbitingShields and now they can rotate around. But cannot spawn at a object." />
+    <option name="LAST_COMMIT_MESSAGE" value="Implemented OrbitingShields and now they can rotate around. But cannot spawn at a object." />
   </component>
 </project>

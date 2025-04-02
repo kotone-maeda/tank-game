@@ -256,6 +256,3 @@ void AA01_TankGamePlayerPawn::SetupPlayerInputComponent(UInputComponent* PlayerI
 
 	}
 }
-
-
-DEFINE_LOG_CATEGORY(EnemyMovement);
