@@ -32,7 +32,7 @@ void AOrbitingShields::UpdateShieldPositions(float DeltaTime)
 
 	if (Parent)
 	{
-		Location = Parent -> GetActorLocation();
+		Location = Parent -> GetActorLocation() + Center.Z;
 	}else
 	{
 		Location = Center;
@@ -43,7 +43,7 @@ void AOrbitingShields::UpdateShieldPositions(float DeltaTime)
 		float Angle = AccumulatedAngle + FMath::DegreesToRadians(i * 90);
 		float X = OrbitDistance * FMath::Cos(Angle);
 		float Y = OrbitDistance * FMath::Sin(Angle);
-		FVector NewLocation = Location + FVector(X, Y, Center.Z);
+		FVector NewLocation = Location + FVector(X, Y, 0);
 
 		switch (i)
 		{
