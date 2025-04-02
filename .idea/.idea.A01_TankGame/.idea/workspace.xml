@@ -11,16 +11,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="b83ec080-8b7b-4fc2-bd30-8507b084393a" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/.idea.A01_TankGame/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" beforeDir="false" afterPath="$PROJECT_DIR$/Content/Levels/MainLevel.umap" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGame.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/A01_TankGamePlayerPawn.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.cpp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/EnemySpawnerActor.h" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/MovableTankActor.cpp" afterDir="false" />
+    <list default="true" id="b83ec080-8b7b-4fc2-bd30-8507b084393a" name="Changes" comment="Added Shields component in enemy spawn actor.">
+      <change beforePath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" beforeDir="false" afterPath="$PROJECT_DIR$/Source/A01_TankGame/OrbitingShields.cpp" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -53,6 +45,9 @@
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/AutomationTool/SmartlingLocalization/SmartlingLocalization.Automation.csproj" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/Shared/EpicGames.Core/BinaryArchiveReader.cs" root0="FORCE_HIGHLIGHTING" />
     <setting file="file://$PROJECT_DIR$/../../../../../Program Files/Epic Games/UE_5.5/Engine/Source/Programs/Shared/EpicGames.UHT/Types/UhtFunction.cs" root0="FORCE_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/EnemySpawnerActor.cpp" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/EnemySpawnerActor.cpp" root0="SKIP_HIGHLIGHTING" />
+    <setting file="mock://C:/Users/koton/Downloads/FIT2096/A01_TankGameStarter/Source/A01_TankGame/EnemySpawnerActor.h" root0="SKIP_HIGHLIGHTING" />
   </component>
   <component name="MetaFilesCheckinStateConfiguration" checkMetaFiles="true" />
   <component name="ProblemsViewState">
@@ -189,7 +184,7 @@
       <workItem from="1743517298235" duration="3308000" />
       <workItem from="1743565287362" duration="764000" />
       <workItem from="1743566447907" duration="5649000" />
-      <workItem from="1743575603286" duration="1246000" />
+      <workItem from="1743575603286" duration="2659000" />
     </task>
     <task id="LOCAL-00001" summary="Implemented OrbitingShields and now they can rotate around. But cannot spawn at a object.">
       <option name="closed" value="true" />
@@ -199,7 +194,23 @@
       <option name="project" value="LOCAL" />
       <updated>1743568224688</updated>
     </task>
-    <option name="localTasksCounter" value="2" />
+    <task id="LOCAL-00002" summary="Deleted all log related i added on w5">
+      <option name="closed" value="true" />
+      <created>1743592928014</created>
+      <option name="number" value="00002" />
+      <option name="presentableId" value="LOCAL-00002" />
+      <option name="project" value="LOCAL" />
+      <updated>1743592928014</updated>
+    </task>
+    <task id="LOCAL-00003" summary="Added Shields component in enemy spawn actor.">
+      <option name="closed" value="true" />
+      <created>1743592960437</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1743592960437</updated>
+    </task>
+    <option name="localTasksCounter" value="4" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -210,6 +221,8 @@
   <component name="VcsManagerConfiguration">
     <option name="CLEAR_INITIAL_COMMIT_MESSAGE" value="true" />
     <MESSAGE value="Implemented OrbitingShields and now they can rotate around. But cannot spawn at a object." />
-    <option name="LAST_COMMIT_MESSAGE" value="Implemented OrbitingShields and now they can rotate around. But cannot spawn at a object." />
+    <MESSAGE value="Deleted all log related i added on w5" />
+    <MESSAGE value="Added Shields component in enemy spawn actor." />
+    <option name="LAST_COMMIT_MESSAGE" value="Added Shields component in enemy spawn actor." />
   </component>
 </project>
