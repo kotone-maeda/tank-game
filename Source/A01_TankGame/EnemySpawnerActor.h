@@ -35,11 +35,14 @@ public:
 
 	UPROPERTY()
 	AActor* EnemyTarget;
-
+	
 	FTimerHandle SpawnTimer;
 
 	UFUNCTION()
 		void SpawnEnemy();
+
+	UFUNCTION()
+		void SpawnShields();
 
 protected:
 	// Called when the game starts or when spawned

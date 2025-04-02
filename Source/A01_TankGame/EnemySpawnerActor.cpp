@@ -43,23 +43,32 @@ void AEnemySpawnerActor::SpawnEnemy()
 	}
 }
 
-// Called when the game starts or when spawned
-void AEnemySpawnerActor::BeginPlay()
+void AEnemySpawnerActor::SpawnShields()
 {
-	Super::BeginPlay();
-
+	if (Shields)
+	{
+		return;
+	}
 	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
 	SpawnParams.bNoFail = false;
 	SpawnParams.Owner = this;
 	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
 	FVector SpawnLocation = GetActorLocation() + ShieldsOffset->GetRelativeLocation();
 	
-	AOrbitingShields* Shields = Cast<AOrbitingShields>(GetWorld()->SpawnActor(OrbitingShieldsClass, &SpawnLocation, &FRotator::ZeroRotator, SpawnParams));
+	Shields = Cast<AOrbitingShields>(GetWorld()->SpawnActor(OrbitingShieldsClass, &SpawnLocation, &FRotator::ZeroRotator, SpawnParams));
 	
 	if (Shields)
 	{
 		Shields->Parent = this;
 	}
+}
+
+// Called when the game starts or when spawned
+void AEnemySpawnerActor::BeginPlay()
+{
+	Super::BeginPlay();
+
+	// SpawnShields();
 
 	EnemyTarget = GetWorld() -> GetFirstPlayerController() -> GetPawn();
 	GetWorld() -> GetTimerManager().SetTimer(SpawnTimer, this, &AEnemySpawnerActor::SpawnEnemy, SpawningDelay, true);
