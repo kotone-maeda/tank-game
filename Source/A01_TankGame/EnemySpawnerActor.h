@@ -21,8 +21,11 @@ public:
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	TSubclassOf<class AOrbitingShields> OrbitingShieldsClass;
 
-	UPROPERTY(EditAnywhere)
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	USceneComponent* ShieldsOffset;
+
+	UPROPERTY()
+	AOrbitingShields* Shields;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	UStaticMeshComponent* SpawnerMesh;
