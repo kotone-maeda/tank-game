@@ -83,6 +83,18 @@ public:
 	UFUNCTION()
 		void RotateTurret(const FInputActionValue& Value);
 
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	TSubclassOf<class AOrbitingShields> OrbitingShieldsClass;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite)
+	USceneComponent* ShieldsOffset;
+
+	UPROPERTY()
+	AOrbitingShields* Shields;
+
+	UFUNCTION()
+	void SpawnShields();
+
 	UPROPERTY(EditAnywhere,Category = "Tank Meshes")
 	UStaticMeshComponent* TankBody;
 	

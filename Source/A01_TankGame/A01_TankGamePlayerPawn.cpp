@@ -4,6 +4,7 @@
 #include "A01_TankGamePlayerPawn.h"
 #include "InventoryActorComponent.h"
 #include "Projectile.h"
+#include "OrbitingShields.h"
 
 // Sets default values
 AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
@@ -58,6 +59,9 @@ AA01_TankGamePlayerPawn::AA01_TankGamePlayerPawn()
 	TankBarrelOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Tank Barrel Offset"));
 	TankBarrelOffset -> SetupAttachment(TankBarrel);
 	TurnSpeed = 90;
+
+	ShieldsOffset = CreateDefaultSubobject<USceneComponent>(TEXT("Shields Offset"));
+	ShieldsOffset -> SetupAttachment(RootComponent);
 }
 
 UItemObject* AA01_TankGamePlayerPawn::GetItemAtIndex(int32 Index)
@@ -144,6 +148,39 @@ void AA01_TankGamePlayerPawn::RotateTurret(const FInputActionValue& Value)
 	RotateTurretAxis = InputAxis;
 }
 
+void AA01_TankGamePlayerPawn::SpawnShields()
+{
+	if (!ShieldsOffset)
+	{
+		UE_LOG(LogTemp, Error, TEXT("Pawn ShieldsOffset is nullptr!"));
+		return;
+	}
+	if (!OrbitingShieldsClass)
+	{
+		UE_LOG(LogTemp, Error, TEXT("OrbitingShieldsClass is nullptr!"));
+		return;
+	}
+	if (Shields)
+	{
+		return;
+	}
+	FActorSpawnParameters SpawnParams = FActorSpawnParameters();
+	SpawnParams.bNoFail = false;
+	SpawnParams.Owner = this;
+	SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AlwaysSpawn;
+	FVector SpawnLocation = GetActorLocation() + ShieldsOffset->GetRelativeLocation();
+	
+	Shields = Cast<AOrbitingShields>(GetWorld()->SpawnActor(OrbitingShieldsClass, &SpawnLocation, &FRotator::ZeroRotator, SpawnParams));
+	
+	if (Shields)
+	{
+		Shields->Parent = this;
+		FVector Offset = ShieldsOffset->GetRelativeLocation();
+		UE_LOG(LogTemp, Warning, TEXT("ShieldsOffset location: X=%f, Y=%f, Z=%f"), Offset.X, Offset.Y, Offset.Z);
+		UE_LOG(LogTemp, Warning, TEXT("Spawn Location: X=%f, Y=%f, Z=%f"), SpawnLocation.X, SpawnLocation.Y, SpawnLocation.Z);
+	}
+}
+
 //void AA01_TankGamePlayerPawn::ShrinkTankScale(FVector Scale)
 //{
 //	TankBodySetActorScale3D(Scale);
@@ -195,6 +232,8 @@ void AA01_TankGamePlayerPawn::BeginPlay()
 		}
 		// CreateDefaultItems();
 	}
+	UE_LOG(LogTemp, Warning, TEXT("Shields are called!"));
+	SpawnShields();
 }
 
 // Called every frame
