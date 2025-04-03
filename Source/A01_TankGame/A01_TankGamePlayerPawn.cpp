@@ -2,6 +2,8 @@
 
 
 #include "A01_TankGamePlayerPawn.h"
+
+#include "A01_TankGame.h"
 #include "InventoryActorComponent.h"
 #include "Projectile.h"
 #include "OrbitingShields.h"
@@ -200,6 +202,7 @@ void AA01_TankGamePlayerPawn::UseItem(int32 Index)
 void AA01_TankGamePlayerPawn::DamageTank(float Damage)
 {
 	CurrentHealth -= Damage;
+	UE_LOG(LogPlayerDamage, Display, TEXT("Player health changed to: %f"), CurrentHealth);
 
 	if (CurrentHealth <= 0)
 	{
