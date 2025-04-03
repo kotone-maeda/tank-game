@@ -62,7 +62,6 @@ void AMovableTankActor::Tick(float DeltaTime)
 
 	FVector Direction = Waypoints[GoalIndex] - GetActorLocation();
 	Direction.Normalize();
-	UE_LOG(LogTemp, Warning, TEXT("Moving Tank Actor: %s has a normalised direction of: %s"), *GetName(), *Direction.ToString());
 	Direction *= MovementSpeed * DeltaTime;
 	FVector NewLocation = GetActorLocation() + Direction;
 
