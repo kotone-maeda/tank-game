@@ -2,6 +2,8 @@
 
 
 #include "Projectile.h"
+
+#include "A01_TankGame.h"
 #include "A01_TankGamePlayerPawn.h"
 #include "BasicEnemyActor.h"
 
@@ -43,6 +45,7 @@ void AProjectile::BeginPlay()
 {
 	Super::BeginPlay();
 	ProjectileMesh -> OnComponentBeginOverlap.AddDynamic(this, &AProjectile::OnProjectileHit);
+	UE_LOG(LogTurretDetection, Display, TEXT("Projectile spawned at location: %s"), *GetActorLocation().ToString());
 }
 
 // Called every frame
