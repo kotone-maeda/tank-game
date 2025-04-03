@@ -2,6 +2,8 @@
 
 
 #include "EnemySpawnerActor.h"
+
+#include "A01_TankGame.h"
 #include "BasicEnemyActor.h"
 #include "OrbitingShields.h"
 
@@ -40,6 +42,7 @@ void AEnemySpawnerActor::SpawnEnemy()
 	if (NewEnemy)
 	{
 		NewEnemy -> Target = EnemyTarget;
+		UE_LOG(LogTurretDetection, Display, TEXT("Player detected by turret: %s"), *GetName());
 	}
 }
 

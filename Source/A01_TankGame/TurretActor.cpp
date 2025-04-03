@@ -3,6 +3,7 @@
 
 #include "TurretActor.h"
 
+#include "A01_TankGame.h"
 #include "OrbitingShields.h"
 #include "Projectile.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -60,6 +61,10 @@ void ATurretActor::BeginPlay()
 	Super::BeginPlay();
 
 	TurretTarget = GetWorld() -> GetFirstPlayerController() -> GetPawn();
+	if (TurretTarget)
+	{
+		UE_LOG(LogTurretDetection, Display, TEXT("Player detected by the turret actor"));
+	}
 }
 
 // Called every frame
