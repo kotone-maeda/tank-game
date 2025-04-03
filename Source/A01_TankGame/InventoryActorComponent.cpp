@@ -3,6 +3,8 @@
 
 #include "InventoryActorComponent.h"
 
+#include "A01_TankGame.h"
+
 // Sets default values for this component's properties
 UInventoryActorComponent::UInventoryActorComponent()
 {
@@ -46,6 +48,7 @@ bool UInventoryActorComponent::DeleteItemAtIndex(int32 Index)
     {
 		return false;
     }
+	UE_LOG(LogItemUsage, Display, TEXT("Item deleted: %s"), *InventoryItems[Index]->GetName());
     InventoryItems.RemoveAt(Index);
     return true;
 }

@@ -3,6 +3,8 @@
 
 #include "ItemObject.h"
 
+#include "A01_TankGame.h"
+
 UItemObject::UItemObject()
 {
 	ItemName = FString("None");
@@ -31,4 +33,5 @@ FString UItemObject::GetDescription()
 
 void UItemObject::UseItem(AA01_TankGamePlayerPawn* Character)
 {
+	UE_LOG(LogItemUsage, Display, TEXT("Item used: %s"), *GetName());
 }

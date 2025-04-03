@@ -3,6 +3,7 @@
 
 #include "PickupItem.h"
 
+#include "A01_TankGame.h"
 #include "A01_TankGamePlayerPawn.h"
 #include "ItemObject.h"
 
@@ -30,6 +31,7 @@ void APickupItem::OnOverlap(UPrimitiveComponent* OverlapComp, AActor* OtherActor
 		{
 			if (Tank -> AddItem(Item))
 			{
+				UE_LOG(LogItemUsage, Display, TEXT("Item picked up: %s"), *GetName());
 				Destroy();
 			}
 		}
