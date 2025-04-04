@@ -3,6 +3,8 @@
 
 #include "ReversingTankActor.h"
 
+#include "A01_TankGame.h"
+
 // Sets default values
 AReversingTankActor::AReversingTankActor()
 {
@@ -80,6 +82,7 @@ void AReversingTankActor::Tick(float DeltaTime)
 		{
 			GoalIndex--;
 		}
+		UE_LOG(LogMovingEnemies, Display, TEXT("Reversing Tank finished moving to: %s"), *NewLocation.ToString());
 	}
 	SetActorLocation(NewLocation);
 }

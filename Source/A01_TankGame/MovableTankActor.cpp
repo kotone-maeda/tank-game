@@ -69,6 +69,7 @@ void AMovableTankActor::Tick(float DeltaTime)
 	{
 		NewLocation = Waypoints[GoalIndex];
 		GoalIndex++;
+		UE_LOG(LogMovingEnemies, Display, TEXT("Movable Tank finished moving to: %s"), *NewLocation.ToString());
 	}
 	SetActorLocation(NewLocation);
 }
