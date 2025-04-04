@@ -2,6 +2,8 @@
 
 
 #include "BasicEnemyActor.h"
+
+#include "A01_TankGame.h"
 #include "A01_TankGamePlayerPawn.h"
 #include "Projectile.h"
 #include "Kismet/KismetMathLibrary.h"
@@ -128,6 +130,7 @@ void ABasicEnemyActor::Tick(float DeltaTime)
 
 				if (AProjectile* Projectile = Cast<AProjectile>(GetWorld() -> SpawnActor(ProjectileClass, &SpawnLocation, &ProjectileRot, SpawnParameters)))
 				{
+					UE_LOG(LogEnemy, Display, TEXT("Enemy: %s shot at player from location: %s"), *GetName(), *GetActorLocation().ToString());
 					Projectile->Parent = this;
 					Projectile->DamageAmount = ShootingDamageAmount;
 					Projectile->MovementSpeed = ShootingSpeed;
