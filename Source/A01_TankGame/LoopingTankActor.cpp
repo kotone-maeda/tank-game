@@ -3,6 +3,8 @@
 
 #include "LoopingTankActor.h"
 
+#include "A01_TankGame.h"
+
 // Sets default values
 ALoopingTankActor::ALoopingTankActor()
 {
@@ -73,6 +75,7 @@ void ALoopingTankActor::Tick(float DeltaTime)
 		{
 			GoalIndex = 0;
 		}
+		UE_LOG(LogMovingEnemies, Display, TEXT("Looping Tank finished moving to: %s"), *NewLocation.ToString());
 	}
 	SetActorLocation(NewLocation);
 }
