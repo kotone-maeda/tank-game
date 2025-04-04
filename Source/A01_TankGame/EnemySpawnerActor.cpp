@@ -41,8 +41,9 @@ void AEnemySpawnerActor::SpawnEnemy()
 
 	if (NewEnemy)
 	{
+		UE_LOG(LogEnemy, Display, TEXT("Enemy: %s spawned at location: %s"), *NewEnemy->GetName(), *NewEnemy->GetActorLocation().ToString());
 		NewEnemy -> Target = EnemyTarget;
-		UE_LOG(LogTurretDetection, Display, TEXT("Player detected by turret: %s"), *GetName());
+		UE_LOG(LogTurretDetection, Display, TEXT("Player detected by turret: %s"), *NewEnemy->GetName());
 	}
 }
 
