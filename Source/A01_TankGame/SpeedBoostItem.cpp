@@ -2,6 +2,8 @@
 
 
 #include "SpeedBoostItem.h"
+
+#include "A01_TankGame.h"
 #include "A01_TankGamePlayerPawn.h"
 
 USpeedBoostItem::USpeedBoostItem()
@@ -21,7 +23,7 @@ void USpeedBoostItem::UseItem(AA01_TankGamePlayerPawn* Character)
 		AffectedCharacter = Character;
 		AffectedCharacter -> TankSpeed += SpeedBoostAmount;
 		Character -> GetWorld() -> GetTimerManager().SetTimer(BoostTimer, this, &USpeedBoostItem::OnSpeedBoostEnd, SpeedBoostDuration, false);
-		
+		UE_LOG(LogSpeedBoost, Display, TEXT("Speed Boost activated! New Speed: %f (+%.1f) for %.1f seconds"), Character->TankSpeed, SpeedBoostAmount, SpeedBoostDuration);
 	}
 }
 
