@@ -5,7 +5,7 @@
 
 IMPLEMENT_PRIMARY_GAME_MODULE( FDefaultGameModuleImpl, A01_TankGame, "A01_TankGame" );
 
-// Moving Enemies
+// Moving Enemies (Horizontal, Movable, Loop, Reversing)
 DEFINE_LOG_CATEGORY(LogMovingEnemies);
 
 // Item Usage (Pickup, Used, Deleted)
